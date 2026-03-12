@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdayInCuracao - Restaurant Discovery</title>
+  <meta name="description" content="Discover the best restaurants in Curacao. Reserve tables, order takeout, and explore Caribbean cuisine.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Favicon (emoji-based data URI) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a class="header__logo" id="logo-link">
+        <span class="header__logo-icon">🌊</span>
+        <span>adayincuracao</span>
+      </a>
+      <nav class="header__nav" id="header-nav">
+        <a class="header__nav-link active" href="#/" data-nav="discover">Discover</a>
+        <a class="header__nav-link" href="#/" data-nav="experiences">Experiences</a>
+        <a class="header__nav-link" href="#/" data-nav="about">About</a>
+        <div class="lang-switcher" id="lang-switcher">
+          <button class="lang-switcher__btn active" data-lang="en">EN</button>
+          <button class="lang-switcher__btn" data-lang="nl">NL</button>
+          <button class="lang-switcher__btn" data-lang="pap">PAP</button>
+          <button class="lang-switcher__btn" data-lang="es">ES</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main" id="main">
+
+    <!-- ===== VIEW: DISCOVERY ===== -->
+    <section class="view" id="view-discovery">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero__content container">
+          <p class="hero__tagline">Your Island Guide</p>
+          <h1 class="hero__title">A Day in Cura&ccedil;ao</h1>
+          <p class="hero__subtitle">Discover the best restaurants, cafes, and culinary experiences across the island</p>
+          <div class="hero__search">
+            <div class="search-bar">
+              <span class="search-bar__icon">&#128269;</span>
+              <input type="text" class="search-bar__input" id="search-input" placeholder="Search restaurants, cuisines, or dishes...">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="section--sm">
+        <div class="container">
+          <div class="discovery__categories">
+            <div class="category-pills" id="category-pills">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <p class="discovery__results-count" id="results-count"></p>
+          <div class="grid grid--3" id="restaurant-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Experiences Section -->
+      <div class="section--sm">
+        <div class="container">
+          <h2 class="discovery__section-title">Curated Experiences</h2>
+          <p style="color:var(--text-light);margin-bottom:1.5rem;">Discover spas, tours, activities, and more across the island</p>
+          <div class="grid grid--3" id="experiences-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VIEW: RESTAURANT DETAIL ===== -->
+    <section class="view" id="view-detail">
+      <div class="detail-hero" id="detail-hero">
+        <div class="detail-hero__gradient" id="detail-hero-gradient"></div>
+        <div class="detail-hero__overlay"></div>
+        <div class="detail-hero__content">
+          <h1 class="detail-hero__name" id="detail-name"></h1>
+          <div class="detail-hero__meta" id="detail-meta"></div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="detail__info">
+          <div class="detail__info-main">
+            <p class="detail__description" id="detail-description"></p>
+            <div class="detail__features" id="detail-features"></div>
+            <div class="detail__actions" id="detail-actions"></div>
+            <div class="detail__menu-preview">
+              <h2 class="detail__menu-title">Featured Menu Items</h2>
+              <div id="detail-menu-items"></div>
+            </div>
+          </div>
+          <div class="detail__info-side">
+            <div class="detail__hours">
+              <h3 class="detail__hours-title">Hours</h3>
+              <div id="detail-hours"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VIEW: RESERVATION ===== -->
+    <section class="view" id="view-reservation">
+      <div class="reservation">
+        <h1 class="reservation__title">Make a Reservation</h1>
+        <p class="reservation__restaurant" id="reserve-restaurant-name"></p>
+
+        <!-- Stepper -->
+        <div class="stepper" id="reserve-stepper">
+          <div class="stepper__step active" data-step="1">
+            <div class="stepper__circle">1</div>
+            <span class="stepper__label">Details</span>
+          </div>
+          <div class="stepper__line"></div>
+          <div class="stepper__step" data-step="2">
+            <div class="stepper__circle">2</div>
+            <span class="stepper__label">Confirm</span>
+          </div>
+          <div class="stepper__line"></div>
+          <div class="stepper__step" data-step="3">
+            <div class="stepper__circle">3</div>
+            <span class="stepper__label">Done</span>
+          </div>
+        </div>
+
+        <!-- Step 1: Details -->
+        <div class="reservation__step active" id="reserve-step-1">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="reserve-date">Date</label>
+              <input type="date" class="form-input" id="reserve-date">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reserve-time">Time</label>
+              <select class="form-select" id="reserve-time">
+                <option value="">Select a time</option>
+                <option value="17:00">5:00 PM</option>
+                <option value="17:30">5:30 PM</option>
+                <option value="18:00">6:00 PM</option>
+                <option value="18:30">6:30 PM</option>
+                <option value="19:00">7:00 PM</option>
+                <option value="19:30">7:30 PM</option>
+                <option value="20:00">8:00 PM</option>
+                <option value="20:30">8:30 PM</option>
+                <option value="21:00">9:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reserve-party">Party Size</label>
+            <select class="form-select" id="reserve-party">
+              <option value="">Select party size</option>
+              <option value="1">1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5">5 Guests</option>
+              <option value="6">6 Guests</option>
+              <option value="7">7 Guests</option>
+              <option value="8">8+ Guests</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reserve-requests">Special Requests</label>
+            <textarea class="form-input" id="reserve-requests" placeholder="Allergies, seating preferences, celebrations..."></textarea>
+          </div>
+          <button class="btn btn--primary btn--lg btn--full" id="reserve-next-1">Continue</button>
+        </div>
+
+        <!-- Step 2: Contact & Confirm -->
+        <div class="reservation__step" id="reserve-step-2">
+          <div class="reservation__summary" id="reserve-summary"></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="reserve-name">Full Name</label>
+              <input type="text" class="form-input" id="reserve-name" placeholder="John Doe">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reserve-email">Email</label>
+              <input type="email" class="form-input" id="reserve-email" placeholder="john@example.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reserve-phone">Phone</label>
+            <input type="tel" class="form-input" id="reserve-phone" placeholder="+5999 XXX XXXX">
+          </div>
+          <div class="flex--gap-3" style="display:flex;">
+            <button class="btn btn--ghost btn--lg" id="reserve-back-2" style="flex:1;">Back</button>
+            <button class="btn btn--primary btn--lg" id="reserve-confirm" style="flex:2;">Confirm Reservation</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Success -->
+        <div class="reservation__step" id="reserve-step-3">
+          <div class="success-screen" id="reserve-success"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VIEW: ORDER ===== -->
+    <section class="view" id="view-order">
+      <div class="order-page">
+        <!-- Order header -->
+        <div class="order-page__header">
+          <div class="container">
+            <h1 class="order-page__title" id="order-title">Order</h1>
+            <p class="order-page__restaurant" id="order-restaurant-name"></p>
+            <div class="order-page__type-badge" id="order-type-badge"></div>
+          </div>
+        </div>
+
+        <!-- Stepper -->
+        <div class="container">
+          <div class="stepper" id="order-stepper">
+            <div class="stepper__step active" data-step="1">
+              <div class="stepper__circle">1</div>
+              <span class="stepper__label">Menu</span>
+            </div>
+            <div class="stepper__line"></div>
+            <div class="stepper__step" data-step="2">
+              <div class="stepper__circle">2</div>
+              <span class="stepper__label">Cart</span>
+            </div>
+            <div class="stepper__line"></div>
+            <div class="stepper__step" data-step="3">
+              <div class="stepper__circle">3</div>
+              <span class="stepper__label">Checkout</span>
+            </div>
+            <div class="stepper__line"></div>
+            <div class="stepper__step" data-step="4">
+              <div class="stepper__circle">4</div>
+              <span class="stepper__label">Done</span>
+            </div>
+          </div>
+
+          <!-- Step 1: Menu -->
+          <div class="order-page__step active" id="order-step-1">
+            <div class="menu-tabs" id="menu-tabs"></div>
+            <div id="menu-items-list"></div>
+          </div>
+
+          <!-- Step 2: Cart Review -->
+          <div class="order-page__step" id="order-step-2">
+            <div id="cart-review-content"></div>
+          </div>
+
+          <!-- Step 3: Checkout -->
+          <div class="order-page__step" id="order-step-3">
+            <div id="checkout-content"></div>
+          </div>
+
+          <!-- Step 4: Success -->
+          <div class="order-page__step" id="order-step-4">
+            <div class="success-screen" id="order-success"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Cart Bar -->
+      <div class="cart-bar" id="cart-bar">
+        <div class="cart-bar__inner">
+          <div class="cart-bar__info">
+            <div class="cart-bar__count" id="cart-count">0</div>
+            <span>items in cart</span>
+          </div>
+          <div class="flex--gap-3" style="display:flex;align-items:center;">
+            <span class="cart-bar__total" id="cart-total">ANG 0.00</span>
+            <button class="btn btn--primary" id="cart-bar-btn">View Cart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" id="footer">
+    <div class="footer__inner">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <div class="footer__brand-name">🌊 adayincuracao</div>
+          <p class="footer__brand-desc">Your complete guide to the best dining and experiences on the island of Cura&ccedil;ao. From sunrise breakfast to sunset dining.</p>
+        </div>
+        <div class="footer__links">
+          <div class="footer__links-group">
+            <h4>Discover</h4>
+            <a href="#/">Restaurants</a>
+            <a href="#/">Cafes</a>
+            <a href="#/">Bars &amp; Lounges</a>
+            <a href="#/">Experiences</a>
+          </div>
+          <div class="footer__links-group">
+            <h4>Company</h4>
+            <a href="#/">About Us</a>
+            <a href="#/">Partners</a>
+            <a href="#/">Contact</a>
+            <a href="#/">Careers</a>
+          </div>
+          <div class="footer__links-group">
+            <h4>Support</h4>
+            <a href="#/">Help Center</a>
+            <a href="#/">Privacy Policy</a>
+            <a href="#/">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 adayincuracao.com &mdash; All rights reserved</span>
+        <span>Built with &#9825; in Cura&ccedil;ao</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== TOAST CONTAINER ========== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/discovery.js"></script>
+  <script src="js/detail.js"></script>
+  <script src="js/reservation.js"></script>
+  <script src="js/order.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

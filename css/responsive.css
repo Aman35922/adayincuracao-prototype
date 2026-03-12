@@ -1,0 +1,228 @@
+/* ============================================
+   Responsive Breakpoint Overrides (mobile-first)
+   ============================================ */
+
+/* ---- Small screens (up to 640px) ---- */
+@media (max-width: 640px) {
+  :root {
+    --header-height: 56px;
+  }
+
+  .container {
+    padding: 0 var(--space-4);
+  }
+
+  /* Header */
+  .header__nav {
+    gap: var(--space-3);
+  }
+
+  .header__nav-link {
+    font-size: var(--text-xs);
+  }
+
+  .lang-switcher {
+    display: none;
+  }
+
+  .header__logo {
+    font-size: var(--text-base);
+  }
+
+  /* Hero */
+  .hero {
+    padding: var(--space-10) 0 var(--space-8);
+  }
+
+  .hero__title {
+    font-size: var(--text-3xl);
+  }
+
+  .hero__subtitle {
+    font-size: var(--text-base);
+  }
+
+  /* Grids */
+  .grid--3,
+  .grid--4 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid--2 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Detail page */
+  .detail-hero {
+    height: 220px;
+  }
+
+  .detail-hero__name {
+    font-size: var(--text-2xl);
+  }
+
+  .detail__actions {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+
+  .detail-hero__meta {
+    gap: var(--space-2);
+  }
+
+  /* Forms */
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Reservation */
+  .reservation {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .reservation__title {
+    font-size: var(--text-2xl);
+  }
+
+  /* Stepper */
+  .stepper {
+    gap: var(--space-1);
+  }
+
+  .stepper__line {
+    width: 24px;
+  }
+
+  .stepper__circle {
+    width: 28px;
+    height: 28px;
+    font-size: var(--text-xs);
+  }
+
+  /* Cart bar */
+  .cart-bar {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  /* Payment */
+  .payment-methods {
+    grid-template-columns: 1fr;
+  }
+
+  /* Footer */
+  .footer__top {
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .footer__links {
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    gap: var(--space-3);
+    text-align: center;
+  }
+
+  /* Success screen */
+  .success-screen {
+    padding: var(--space-8) var(--space-4);
+  }
+
+  .success-screen__title {
+    font-size: var(--text-2xl);
+  }
+
+  /* Action card compact */
+  .action-card {
+    padding: var(--space-4);
+  }
+
+  .action-card__icon {
+    font-size: 2rem;
+  }
+}
+
+/* ---- Medium screens (641px - 1024px) ---- */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .grid--3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail__actions {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .hero__title {
+    font-size: var(--text-4xl);
+  }
+
+  .footer__top {
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+}
+
+/* ---- Large screens (1025px+) ---- */
+@media (min-width: 1025px) {
+  .stepper__label {
+    display: block;
+  }
+
+  .detail__info {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-8);
+  }
+
+  .detail__info-main {
+    order: 1;
+  }
+
+  .detail__info-side {
+    order: 2;
+  }
+}
+
+/* ---- Hover media query (for touch devices) ---- */
+@media (hover: none) {
+  .card:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .action-card:hover {
+    transform: none;
+  }
+
+  .menu-item:hover {
+    background: transparent;
+  }
+}
+
+/* ---- Print ---- */
+@media print {
+  .header,
+  .footer,
+  .cart-bar,
+  .toast-container {
+    display: none !important;
+  }
+
+  .view {
+    display: block !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  body {
+    color: #000;
+    background: #fff;
+  }
+}
