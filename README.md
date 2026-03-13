@@ -43,7 +43,7 @@ restro/
 3. **Hash routing**: `#/` prefix avoids server configuration. Works on any static host.
 4. **Component functions**: `Components.js` provides reusable render functions that return DOM elements or HTML strings.
 5. **Gradient placeholders**: CSS gradients with emoji accents replace images for the prototype.
-6. **ANG currency**: Netherlands Antillean Guilder used throughout (Curacao's currency).
+6. **XCG currency**: Used throughout as the island's currency.
 
 ### Routes
 

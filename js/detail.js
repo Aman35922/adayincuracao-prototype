@@ -14,7 +14,21 @@ var Detail = {
     // Hero
     var heroGradient = document.getElementById('detail-hero-gradient');
     heroGradient.style.background = restaurant.gradient;
-    heroGradient.textContent = restaurant.emoji;
+    heroGradient.textContent = '';
+
+    // Set hero background image (use higher res for hero)
+    var detailHero = document.getElementById('detail-hero');
+    if (restaurant.image) {
+      var heroImage = restaurant.image.replace('w=600&h=400', 'w=1200&h=600');
+      detailHero.style.backgroundImage = 'url(' + heroImage + ')';
+      detailHero.style.backgroundSize = 'cover';
+      detailHero.style.backgroundPosition = 'center';
+      heroGradient.style.opacity = '0';
+    } else {
+      detailHero.style.backgroundImage = '';
+      heroGradient.style.opacity = '1';
+      heroGradient.textContent = restaurant.emoji;
+    }
 
     // Name
     document.getElementById('detail-name').textContent = restaurant.name;

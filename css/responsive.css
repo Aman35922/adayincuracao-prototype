@@ -54,11 +54,15 @@
 
   /* Detail page */
   .detail-hero {
-    height: 220px;
+    height: 260px;
   }
 
   .detail-hero__name {
     font-size: var(--text-2xl);
+  }
+
+  .detail__info {
+    grid-template-columns: 1fr;
   }
 
   .detail__actions {
@@ -68,6 +72,10 @@
 
   .detail-hero__meta {
     gap: var(--space-2);
+  }
+
+  .detail__hours {
+    position: static;
   }
 
   /* Forms */
@@ -82,6 +90,23 @@
 
   .reservation__title {
     font-size: var(--text-2xl);
+  }
+
+  /* Experience Booking */
+  .experience-booking {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .experience-booking__header {
+    padding: var(--space-8) var(--space-4);
+  }
+
+  .experience-booking__title {
+    font-size: var(--text-2xl);
+  }
+
+  .experience-booking__header-emoji {
+    font-size: 2.5rem;
   }
 
   /* Stepper */
@@ -143,6 +168,46 @@
   .action-card__icon {
     font-size: 2rem;
   }
+
+  /* Dashboard */
+  .dash-sidebar {
+    width: 56px;
+    overflow: hidden;
+  }
+
+  .dash-sidebar__brand-text,
+  .dash-sidebar__link span:not(.dash-sidebar__link-icon),
+  .dash-sidebar__switch {
+    display: none;
+  }
+
+  .dash-sidebar__link {
+    padding: var(--space-3) var(--space-4);
+    justify-content: center;
+  }
+
+  .dash-main {
+    margin-left: 56px;
+    padding: var(--space-4);
+  }
+
+  .dash-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+
+  .dash-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .dash-menu-links__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dash-topbar {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
 }
 
 /* ---- Medium screens (641px - 1024px) ---- */
@@ -155,8 +220,16 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .detail__info {
+    grid-template-columns: 1fr;
+  }
+
   .detail__actions {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail__hours {
+    position: static;
   }
 
   .hero__title {
@@ -167,18 +240,25 @@
     flex-direction: column;
     gap: var(--space-6);
   }
+
+  /* Dashboard tablet */
+  .dash-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dash-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .dash-menu-links__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* ---- Large screens (1025px+) ---- */
 @media (min-width: 1025px) {
   .stepper__label {
     display: block;
-  }
-
-  .detail__info {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: var(--space-8);
   }
 
   .detail__info-main {

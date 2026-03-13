@@ -21,10 +21,10 @@ var Components = {
 
     card.innerHTML =
       '<div class="card__image">' +
-        '<div class="card__image-gradient" style="background:' + restaurant.gradient + '">' +
-          restaurant.emoji +
-        '</div>' +
+        '<div class="card__image-gradient" style="background:' + restaurant.gradient + '"></div>' +
+        (restaurant.image ? '<img class="card__image-photo" src="' + restaurant.image + '" alt="' + restaurant.name + '" loading="lazy">' : '') +
         (comingSoonBadge ? '<div class="card__badge">' + comingSoonBadge + '</div>' : '') +
+        '<div class="card__price-overlay">' + restaurant.priceRange + '</div>' +
       '</div>' +
       '<div class="card__body">' +
         '<h3 class="card__title">' + restaurant.name + '</h3>' +
@@ -36,8 +36,8 @@ var Components = {
         '</div>' +
       '</div>' +
       '<div class="card__footer">' +
-        '<span class="badge badge--price">' + restaurant.priceRange + '</span>' +
-        '<span style="font-size:0.875rem;color:var(--primary);font-weight:600;cursor:pointer;">' +
+        '<span style="font-size:0.8rem;color:var(--text-muted);">' + restaurant.cuisine.join(' · ') + '</span>' +
+        '<span style="font-size:0.875rem;color:var(--primary);font-weight:600;">' +
           'View Details &rarr;' +
         '</span>' +
       '</div>';
@@ -57,9 +57,8 @@ var Components = {
     card.className = 'card';
     card.innerHTML =
       '<div class="card__image">' +
-        '<div class="card__image-gradient" style="background:' + exp.gradient + '">' +
-          exp.emoji +
-        '</div>' +
+        '<div class="card__image-gradient" style="background:' + exp.gradient + '"></div>' +
+        (exp.image ? '<img class="card__image-photo" src="' + exp.image + '" alt="' + exp.name + '" loading="lazy">' : '') +
         '<div class="card__badge"><span class="badge badge--secondary">' + exp.type + '</span></div>' +
       '</div>' +
       '<div class="card__body">' +
@@ -76,7 +75,7 @@ var Components = {
       '</div>';
 
     card.addEventListener('click', function() {
-      Utils.showToast('Experience booking coming soon!', 'info');
+      Router.navigate('#/experience/' + exp.id);
     });
 
     return card;
@@ -113,8 +112,11 @@ var Components = {
    * Menu item row (for detail page preview)
    */
   menuItemPreview: function(item) {
+    var imgHtml = item.image
+      ? '<img class="menu-item__img" src="' + item.image + '" alt="' + item.name + '" loading="lazy">'
+      : '<span class="menu-item__emoji">' + item.emoji + '</span>';
     return '<div class="menu-item">' +
-      '<span class="menu-item__emoji">' + item.emoji + '</span>' +
+      imgHtml +
       '<div class="menu-item__info">' +
         '<div class="menu-item__name">' + item.name + '</div>' +
         '<div class="menu-item__desc">' + item.description + '</div>' +
@@ -135,8 +137,12 @@ var Components = {
          '</div>'
       : '<button class="btn btn--primary btn--sm" data-action="add" data-item-id="' + item.id + '">+ Add</button>';
 
+    var imgHtml = item.image
+      ? '<img class="menu-item__img" src="' + item.image + '" alt="' + item.name + '" loading="lazy">'
+      : '<span class="menu-item__emoji">' + item.emoji + '</span>';
+
     return '<div class="menu-item">' +
-      '<span class="menu-item__emoji">' + item.emoji + '</span>' +
+      imgHtml +
       '<div class="menu-item__info">' +
         '<div class="menu-item__name">' + item.name + '</div>' +
         '<div class="menu-item__desc">' + item.description + '</div>' +

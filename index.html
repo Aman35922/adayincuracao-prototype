@@ -36,6 +36,7 @@
         <a class="header__nav-link active" href="#/" data-nav="discover">Discover</a>
         <a class="header__nav-link" href="#/" data-nav="experiences">Experiences</a>
         <a class="header__nav-link" href="#/" data-nav="about">About</a>
+        <a class="header__nav-link" href="#/dashboard" data-nav="dashboard">Dashboard</a>
         <div class="lang-switcher" id="lang-switcher">
           <button class="lang-switcher__btn active" data-lang="en">EN</button>
           <button class="lang-switcher__btn" data-lang="nl">NL</button>
@@ -53,6 +54,7 @@
     <section class="view" id="view-discovery">
       <!-- Hero -->
       <div class="hero">
+        <img class="hero__bg" src="home.png" alt="Restaurant dining" loading="eager">
         <div class="hero__content container">
           <p class="hero__tagline">Your Island Guide</p>
           <h1 class="hero__title">A Day in Cura&ccedil;ao</h1>
@@ -116,7 +118,7 @@
           </div>
           <div class="detail__info-side">
             <div class="detail__hours">
-              <h3 class="detail__hours-title">Hours</h3>
+              <h3 class="detail__hours-title">Opening Hours</h3>
               <div id="detail-hours"></div>
             </div>
           </div>
@@ -289,9 +291,119 @@
             <span>items in cart</span>
           </div>
           <div class="flex--gap-3" style="display:flex;align-items:center;">
-            <span class="cart-bar__total" id="cart-total">ANG 0.00</span>
+            <span class="cart-bar__total" id="cart-total">XCG 0.00</span>
             <button class="btn btn--primary" id="cart-bar-btn">View Cart</button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VIEW: DASHBOARD ===== -->
+    <section class="view" id="view-dashboard">
+      <div class="dash-layout">
+        <aside class="dash-sidebar" id="dashboard-sidebar"></aside>
+        <main class="dash-main" id="dashboard-content"></main>
+      </div>
+    </section>
+
+    <!-- ===== VIEW: EXPERIENCE BOOKING ===== -->
+    <section class="view" id="view-experience">
+      <div class="experience-booking">
+        <!-- Header -->
+        <div class="experience-booking__header" id="exp-header">
+          <div class="experience-booking__header-emoji" id="exp-emoji"></div>
+          <h1 class="experience-booking__title" id="exp-name"></h1>
+          <div class="experience-booking__meta">
+            <span class="badge badge--secondary" id="exp-type-badge"></span>
+            <span class="experience-booking__detail" id="exp-duration"></span>
+            <span class="experience-booking__detail" id="exp-price"></span>
+          </div>
+          <p class="experience-booking__desc" id="exp-description"></p>
+        </div>
+
+        <!-- Stepper -->
+        <div class="stepper" id="exp-stepper">
+          <div class="stepper__step active" data-step="1">
+            <div class="stepper__circle">1</div>
+            <span class="stepper__label">Details</span>
+          </div>
+          <div class="stepper__line"></div>
+          <div class="stepper__step" data-step="2">
+            <div class="stepper__circle">2</div>
+            <span class="stepper__label">Confirm</span>
+          </div>
+          <div class="stepper__line"></div>
+          <div class="stepper__step" data-step="3">
+            <div class="stepper__circle">3</div>
+            <span class="stepper__label">Done</span>
+          </div>
+        </div>
+
+        <!-- Step 1: Details -->
+        <div class="experience-booking__step active" id="exp-step-1">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="exp-date">Date</label>
+              <input type="date" class="form-input" id="exp-date">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="exp-time">Time Slot</label>
+              <select class="form-select" id="exp-time">
+                <option value="">Select a time slot</option>
+                <option value="09:00">Morning (9:00 AM)</option>
+                <option value="10:30">Late Morning (10:30 AM)</option>
+                <option value="13:00">Afternoon (1:00 PM)</option>
+                <option value="15:00">Late Afternoon (3:00 PM)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="exp-participants">Number of Participants</label>
+            <select class="form-select" id="exp-participants">
+              <option value="">Select participants</option>
+              <option value="1">1 Person</option>
+              <option value="2">2 People</option>
+              <option value="3">3 People</option>
+              <option value="4">4 People</option>
+              <option value="5">5 People</option>
+              <option value="6">6 People</option>
+              <option value="7">7 People</option>
+              <option value="8">8 People</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="exp-requests">Special Requests</label>
+            <textarea class="form-input" id="exp-requests" placeholder="Accessibility needs, dietary requirements, preferences..."></textarea>
+          </div>
+          <button class="btn btn--primary btn--lg btn--full" id="exp-next-1">Continue</button>
+        </div>
+
+        <!-- Step 2: Contact & Confirm -->
+        <div class="experience-booking__step" id="exp-step-2">
+          <div class="reservation__summary" id="exp-summary"></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="exp-contact-name">Full Name</label>
+              <input type="text" class="form-input" id="exp-contact-name" placeholder="John Doe">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="exp-contact-email">Email</label>
+              <input type="email" class="form-input" id="exp-contact-email" placeholder="john@example.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="exp-contact-phone">Phone</label>
+            <input type="tel" class="form-input" id="exp-contact-phone" placeholder="+5999 XXX XXXX">
+          </div>
+          <div style="display:flex;gap:0.75rem;">
+            <button class="btn btn--ghost btn--lg" id="exp-back-2" style="flex:1;">Back</button>
+            <button class="btn btn--primary btn--lg" id="exp-confirm" style="flex:2;">Confirm Booking</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Success -->
+        <div class="experience-booking__step" id="exp-step-3">
+          <div class="success-screen" id="exp-success"></div>
         </div>
       </div>
     </section>
@@ -348,6 +460,8 @@
   <script src="js/detail.js"></script>
   <script src="js/reservation.js"></script>
   <script src="js/order.js"></script>
+  <script src="js/experience-booking.js"></script>
+  <script src="js/dashboard.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

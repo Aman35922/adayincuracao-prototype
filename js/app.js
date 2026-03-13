@@ -22,6 +22,14 @@
     Order.init(params.id, params.type);
   });
 
+  Router.on('#/experience/:id', function(params) {
+    ExperienceBooking.init(params.id);
+  });
+
+  Router.on('#/dashboard', function() {
+    Dashboard.init();
+  });
+
   // ---- Header Scroll Effect ----
   window.addEventListener('scroll', function() {
     var header = document.getElementById('header');

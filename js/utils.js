@@ -4,7 +4,7 @@
 
 var Utils = {
   formatPrice: function(amount) {
-    return 'ANG ' + amount.toFixed(2);
+    return 'XCG ' + amount.toFixed(2);
   },
 
   renderStars: function(rating, reviewCount) {
@@ -72,6 +72,10 @@ var Utils = {
 
   getRestaurant: function(id) {
     return RESTAURANTS.find(function(r) { return r.id === parseInt(id); });
+  },
+
+  getExperience: function(id) {
+    return EXPERIENCES.find(function(e) { return e.id === id; });
   },
 
   getTomorrowDate: function() {

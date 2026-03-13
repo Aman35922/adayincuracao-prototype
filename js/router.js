@@ -67,8 +67,10 @@ var Router = {
     }
 
     let viewId = 'view-discovery';
-    if (pattern.includes('reserve')) viewId = 'view-reservation';
+    if (pattern.includes('dashboard')) viewId = 'view-dashboard';
+    else if (pattern.includes('reserve')) viewId = 'view-reservation';
     else if (pattern.includes('order')) viewId = 'view-order';
+    else if (pattern.includes('experience')) viewId = 'view-experience';
     else if (pattern.includes('restaurant')) viewId = 'view-detail';
 
     return { params, viewId };
@@ -78,6 +80,13 @@ var Router = {
    * Show a view, hide all others
    */
   _showView(viewId) {
+    // Cleanup dashboard when leaving it
+    if (this.currentView === 'view-dashboard' && viewId !== 'view-dashboard') {
+      if (typeof Dashboard !== 'undefined' && Dashboard.cleanup) {
+        Dashboard.cleanup();
+      }
+    }
+
     document.querySelectorAll('.view').forEach(function(v) {
       v.classList.remove('active');
     });

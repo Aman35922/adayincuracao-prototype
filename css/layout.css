@@ -291,7 +291,7 @@
 /* Toast Container */
 .toast-container {
   position: fixed;
-  bottom: var(--space-6);
+  bottom: 100px;
   right: var(--space-6);
   z-index: var(--z-toast);
   display: flex;
